@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEL'AURION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0d0f16;color:#fff;display:flex;justify-content:center;padding:14px}
+.app{width:100%;max-width:700px;text-align:center}h1{font-size:46px;margin:20px 0 0}.sub{color:#a4b0be}
+.ph{display:flex;height:180px;margin:24px auto;max-width:540px;filter:drop-shadow(0 18px 25px #000)}
+.wk{flex:1;background:linear-gradient(#fff,#dde3ea);border:1px solid #999;border-radius:0 0 7px 7px;cursor:pointer}
+.bk{width:32px;height:112px;background:linear-gradient(#444,#000);margin:0 -16px;z-index:2;border-radius:0 0 6px 6px;cursor:pointer}
+.big{display:block;width:100%;max-width:450px;margin:14px auto;padding:24px;border:0;border-radius:20px;font-size:24px;font-weight:900;cursor:pointer;color:#fff}
+.tb{background:linear-gradient(135deg,#0984e3,#6c5ce7)}.pb{background:linear-gradient(135deg,#00b894,#00cec9);color:#06251f}
+.btn{background:#6c5ce7;color:#fff;border:0;padding:13px 22px;border-radius:50px;font-weight:800;cursor:pointer;margin:6px}.b2{background:#2d3436}.hidden{display:none}
+.item{display:block;width:100%;text-align:left;background:#1b2030;color:#fff;border:0;border-radius:16px;padding:20px;margin:10px 0;font-size:18px;font-weight:800;cursor:pointer}
+.item small{display:block;color:#a4b0be;font-weight:400}.item:disabled{opacity:.4}
+.levels,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lv,.choice{padding:19px 8px;border:0;border-radius:15px;background:#6c5ce7;color:#fff;font-weight:800;cursor:pointer}
+.lv.done{background:#00b894}.lv:disabled{background:#2b3040;color:#777}.choice{background:#ffffff14}
+#feed{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.piano{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.key{width:43px;height:110px;background:#fff;color:#111;border:0;border-radius:0 0 8px 8px;font-weight:800}.key.b{background:#111;color:#fff;height:72px;width:35px}
+.chap{background:#1b2030;border-radius:16px;padding:18px;margin:12px 0;text-align:left;line-height:1.65}
+.chap>summary{font-weight:900;font-size:19px;color:#a29bfe;cursor:pointer}
+.chap h4{color:#00cec9;margin:18px 0 6px}.chap table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.chap td,.chap th{border:1px solid #ffffff22;padding:8px;text-align:center}
+.ex{background:#ffffff0d;border-left:4px solid #00b894;padding:10px 14px;border-radius:8px;margin:10px 0}
+.cycle{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0}
+.cycle button{width:58px;height:58px;border-radius:50%;border:0;background:#6c5ce7;color:#fff;font-weight:900;cursor:pointer}
+</style></head><body><div class="app">
+
+<div id="home"><h1>🎹 HEL'AURION</h1><p class="sub">L'oreille musicale, du niveau 0 au niveau pro</p>
+<div class="ph" id="ph"></div>
+<button class="big tb" onclick="show('theory')">📚 THÉORIE</button>
+<button class="big pb" onclick="showPractice()">🎧 PRATIQUE</button></div>
+
+<div id="theory" class="hidden"><button class="btn b2" onclick="show('home')">← Accueil</button>
+<h2>📚 Théorie complète du piano</h2><p class="sub">De zéro jusqu'à l'harmonie avancée. Lis dans l'ordre, comme à l'école.</p>
+
+<details class="chap" open><summary>Chapitre 1 : Découvrir le piano</summary>
+<h4>Leçon 1 : C'est quoi un piano ?</h4><p>Quand tu appuies une touche, un marteau frappe une corde. Plus la corde est courte, plus le son est aigu. À gauche = grave, à droite = aigu. Un piano complet a 88 touches : 52 blanches, 36 noires.</p>
+<h4>Leçon 2 : Les groupes de touches noires</h4><p>Les noires sont groupées par <b>2, puis 3, puis 2, puis 3</b> sur tout le clavier. C'est ta carte : tu n'as jamais besoin de compter depuis le début.</p>
+<div class="ex"><b>Exercice :</b> trouve tous les groupes de 2 noires, de gauche à droite.</div>
+<h4>Leçon 3 : Le Do du milieu</h4><p>Le Do le plus proche du centre s'appelle le Do central. C'est le point de départ des débutants.</p></details>
+
+<details class="chap"><summary>Chapitre 2 : Toutes les notes</summary>
+<h4>Leçon 1 : Les touches blanches</h4><p>Do Ré Mi Fa Sol La Si, puis ça recommence une octave plus haut.</p>
+<h4>Leçon 2 : Trouver chaque note</h4>
+<table><tr><th>Note</th><th>Repère</th></tr>
+<tr><td>Do</td><td>À gauche du groupe de 2 noires</td></tr><tr><td>Ré</td><td>Entre les 2 noires</td></tr>
+<tr><td>Mi</td><td>À droite du groupe de 2 noires</td></tr><tr><td>Fa</td><td>À gauche du groupe de 3 noires</td></tr>
+<tr><td>Sol</td><td>Entre la 1re et la 2e des 3 noires</td></tr><tr><td>La</td><td>Entre la 2e et la 3e des 3 noires</td></tr>
+<tr><td>Si</td><td>À droite du groupe de 3 noires</td></tr></table>
+<h4>Leçon 3 : Dièses et bémols</h4><p>Une touche noire a deux noms : entre Do et Ré, c'est <b>Do#</b> en montant et <b>Ré♭</b> en descendant. Même touche, même son : l'enharmonie.</p>
+<table><tr><th>Touche</th><th>En montant</th><th>En descendant</th></tr>
+<tr><td>Do-Ré</td><td>Do#</td><td>Ré♭</td></tr><tr><td>Ré-Mi</td><td>Ré#</td><td>Mi♭</td></tr>
+<tr><td>Fa-Sol</td><td>Fa#</td><td>Sol♭</td></tr><tr><td>Sol-La</td><td>Sol#</td><td>La♭</td></tr>
+<tr><td>La-Si</td><td>La#</td><td>Si♭</td></tr></table>
+<h4>Leçon 4 : Les 12 notes</h4><p>Do, Do#, Ré, Ré#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si. Il n'existe que 12 sons différents, répétés plus grave ou plus aigu.</p>
+<div class="ex"><b>Exercice :</b> joue les 12 notes en les nommant à voix haute, puis redescends.</div></details>
+
+<details class="chap"><summary>Chapitre 3 : Posture et doigts</summary>
+<h4>Leçon 1 : S'asseoir</h4><p>Au bord du tabouret, pieds au sol, dos droit sans raideur, épaules relâchées, avant-bras horizontaux.</p>
+<h4>Leçon 2 : Numéro des doigts</h4><p>Pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5. Pareil aux deux mains.</p>
+<h4>Leçon 3 : Forme de la main</h4><p>Imagine une balle dans la main : doigts courbés, bout des doigts sur les touches, poignet souple.</p>
+<h4>Leçon 4 : Position de Do</h4><p>Main droite : pouce sur Do, puis Ré Mi Fa Sol. Main gauche : auriculaire sur Do grave, pouce sur Sol.</p>
+<div class="ex"><b>Exercice :</b> Do Ré Mi Fa Sol Fa Mi Ré Do, chaque main seule, lentement.</div></details>
+
+<details class="chap"><summary>Chapitre 4 : Rythme et solfège</summary>
+<h4>Leçon 1 : Pulsation et tempo</h4><p>La pulsation est le battement régulier, comme un cœur. Le tempo se mesure en BPM.</p>
+<h4>Leçon 2 : Valeurs de notes</h4>
+<table><tr><th>Note</th><th>Durée</th></tr><tr><td>Ronde</td><td>4 temps</td></tr>
+<tr><td>Blanche</td><td>2 temps</td></tr><tr><td>Noire</td><td>1 temps</td></tr>
+<tr><td>Croche</td><td>1/2 temps</td></tr><tr><td>Double croche</td><td>1/4 de temps</td></tr></table>
+<h4>Leçon 3 : Mesures</h4><p>4/4 = 4 temps, le plus courant. 3/4 = valse. 6/8 = balancement.</p>
+<h4>Leçon 4 : Silences</h4><p>Pause, demi-pause, soupir, demi-soupir. Ne pas jouer fait partie de la musique.</p></details>
+
+<details class="chap"><summary>Chapitre 5 : Tons, demi-tons et intervalles EN DÉTAIL</summary>
+<h4>Leçon 1 : Le demi-ton</h4><p>Pose ton doigt sur Do. La touche <b>juste à côté</b>, sans en sauter aucune, c'est Do#. Do → Do# = <b>1 demi-ton</b>. Do# → Ré = encore 1. Chaque touche voisine, blanche ou noire, c'est 1 demi-ton.</p>
+<p>Piège : Mi → Fa, pas de noire entre, mais touches voisines, donc 1 demi-ton. Pareil Si → Do.</p>
+<div class="ex"><b>À retenir :</b> demi-ton = touche d'à côté, on ne saute rien.</div>
+<h4>Leçon 2 : Le ton</h4><p>Un ton = <b>2 demi-tons</b>, on saute une touche. Do → Ré : on passe par Do# sans s'arrêter, 2 pas, c'est un ton. Ré→Mi, Fa→Sol, Sol→La, La→Si = tons. Mais Mi→Fa et Si→Do = demi-tons.</p>
+<div class="ex"><b>Exercice :</b> Do Ré Mi Fa Sol La Si Do en disant : ton, ton, demi-ton, ton, ton, ton, demi-ton.</div>
+<h4>Leçon 3 : Compter un intervalle</h4>
+<p><b>Do → Mi :</b> Do→Do# (1), Do#→Ré (2), Ré→Ré# (3), Ré#→Mi (4) = 4 demi-tons = <b>tierce majeure</b>.</p>
+<p><b>Do → Ré# :</b> 3 demi-tons = <b>tierce mineure</b>. Majeur et mineur ne diffèrent que d'1 demi-ton, mais l'émotion change : majeur lumineux, mineur triste.</p>
+<p><b>Fa → La :</b> Fa→Fa# (1), Fa#→Sol (2), Sol→Sol# (3), Sol#→La (4) = tierce majeure aussi. L'intervalle dépend de la distance, pas de la gamme. C'est pour ça que l'exercice joue les tons dans toutes les gammes.</p>
+<h4>Leçon 4 : Tous les intervalles</h4>
+<table><tr><th>Demi-tons</th><th>Nom</th><th>Depuis Do</th><th>Depuis Fa</th><th>Son</th></tr>
+<tr><td>1</td><td>Demi-ton / Seconde mineure</td><td>Do-Do#</td><td>Fa-Fa#</td><td>Ça frotte, suspense</td></tr>
+<tr><td>2</td><td>Ton / Seconde majeure</td><td>Do-Ré</td><td>Fa-Sol</td><td>Pas normal de mélodie</td></tr>
+<tr><td>3</td><td>Tierce mineure</td><td>Do-Ré#</td><td>Fa-Sol#</td><td>Triste, accord mineur</td></tr>
+<tr><td>4</td><td>Tierce majeure</td><td>Do-Mi</td><td>Fa-La</td><td>Joyeux, accord majeur</td></tr>
+<tr><td>5</td><td>Quarte</td><td>Do-Fa</td><td>Fa-Si♭</td><td>Ouvert, en attente</td></tr>
+<tr><td>6</td><td>Triton</td><td>Do-Fa#</td><td>Fa-Si</td><td>Très tendu</td></tr>
+<tr><td>7</td><td>Quinte</td><td>Do-Sol</td><td>Fa-Do</td><td>Stable, puissant</td></tr>
+<tr><td>8</td><td>Sixte mineure</td><td>Do-Sol#</td><td>Fa-Ré♭</td><td>Doux, mélancolique</td></tr>
+<tr><td>9</td><td>Sixte majeure</td><td>Do-La</td><td>Fa-Ré</td><td>Chaleureux</td></tr>
+<tr><td>10</td><td>Septième mineure</td><td>Do-La#</td><td>Fa-Ré#</td><td>Blues, dominante</td></tr>
+<tr><td>11</td><td>Septième majeure</td><td>Do-Si</td><td>Fa-Mi</td><td>Rêveur, jazzy</td></tr>
+<tr><td>12</td><td>Octave</td><td>Do-Do</td><td>Fa-Fa</td><td>Même note plus haut</td></tr></table>
+<h4>Leçon 5 : Deux noms pour le même son</h4><p>Ton = seconde majeure, demi-ton = seconde mineure. Même distance, nom simple ou nom technique.</p>
+<h4>Leçon 6 : Ascendant, descendant, harmonique</h4><p>Ascendant : 2e note plus haute. Descendant : plus basse, même distance. Harmonique : les deux en même temps. L'exercice mélange tout.</p>
+<h4>Leçon 7 : Reconnaître à l'oreille</h4><p>Chante les deux notes dans ta tête. Petit ou grand ? Ça frotte ou c'est doux ? Triste ou joyeux ? Compare avec les sons déjà appris : c'est pour ça que l'exercice les ajoute un par un.</p>
+<div class="ex"><b>Exercice :</b> Do-Sol, Do-Fa, Do-Mi, Do-Ré, nomme chaque intervalle.</div></details>
+
+<details class="chap"><summary>Chapitre 6 : Gammes majeures</summary>
+<h4>Leçon 1 : La formule</h4><p><b>Ton Ton Demi-ton Ton Ton Ton Demi-ton.</b> C'est elle qui donne la sensation joyeuse.</p>
+<h4>Leçon 2 : Exemples</h4>
+<table><tr><th>Gamme</th><th>Notes</th></tr>
+<tr><td>Do</td><td>Do Ré Mi Fa Sol La Si</td></tr><tr><td>Sol</td><td>Sol La Si Do Ré Mi Fa#</td></tr>
+<tr><td>Ré</td><td>Ré Mi Fa# Sol La Si Do#</td></tr><tr><td>La</td><td>La Si Do# Ré Mi Fa# Sol#</td></tr>
+<tr><td>Mi</td><td>Mi Fa# Sol# La Si Do# Ré#</td></tr><tr><td>Fa</td><td>Fa Sol La Si♭ Do Ré Mi</td></tr>
+<tr><td>Si♭</td><td>Si♭ Do Ré Mi♭ Fa Sol La</td></tr><tr><td>Mi♭</td><td>Mi♭ Fa Sol La♭ Si♭ Do Ré</td></tr></table>
+<h4>Leçon 3 : Degrés</h4><p>1 tonique, 2 sus-tonique, 3 médiante, 4 sous-dominante, 5 dominante, 6 sus-dominante, 7 sensible. La sensible veut monter vers la tonique.</p>
+<h4>Leçon 4 : Doigtés</h4><p>Main droite Do majeur : 1 2 3, pouce dessous, 1 2 3 4 5. Main gauche : 5 4 3 2 1, majeur par-dessus, 3 2 1.</p></details>
+
+<details class="chap"><summary>Chapitre 7 : Mineur et modes</summary>
+<h4>Leçon 1 : Mineur naturel</h4><p>Ton Demi-ton Ton Ton Demi-ton Ton Ton. La mineur : La Si Do Ré Mi Fa Sol La, relative de Do majeur.</p>
+<h4>Leçon 2 : Mineur harmonique</h4><p>On monte le 7e degré : La Si Do Ré Mi Fa Sol# La. Dramatique, oriental.</p>
+<h4>Leçon 3 : Mineur mélodique</h4><p>Montant on monte 6 et 7 : La Si Do Ré Mi Fa# Sol# La. Descendant on revient au naturel.</p>
+<h4>Leçon 4 : Pentatonique</h4><p>Do majeur : Do Ré Mi Sol La. La mineur : La Do Ré Mi Sol. Impossible de sonner faux, base de l'improvisation.</p>
+<h4>Leçon 5 : Modes</h4>
+<table><tr><th>Mode</th><th>Départ</th><th>Couleur</th></tr>
+<tr><td>Ionien</td><td>Do</td><td>Majeur</td></tr><tr><td>Dorien</td><td>Ré</td><td>Mineur lumineux</td></tr>
+<tr><td>Phrygien</td><td>Mi</td><td>Espagnol</td></tr><tr><td>Lydien</td><td>Fa</td><td>Rêveur</td></tr>
+<tr><td>Mixolydien</td><td>Sol</td><td>Blues, rock</td></tr><tr><td>Éolien</td><td>La</td><td>Mineur naturel</td></tr>
+<tr><td>Locrien</td><td>Si</td><td>Instable</td></tr></table></details>
+
+<details class="chap"><summary>Chapitre 8 : Le cycle des quintes</summary>
+<h4>Leçon 1 : Principe</h4><p>En montant toujours d'une quinte, on traverse les 12 tonalités : <b>Do → Sol → Ré → La → Mi → Si → Fa# → Do# → Sol# → Ré# → La# → Fa → Do</b>.</p>
+<h4>Leçon 2 : Clique une tonalité pour entendre sa gamme</h4><div class="cycle" id="cycleBox"></div>
+<h4>Leçon 3 : Lire le cycle</h4><p>Sens horaire : +1 dièse à chaque fois. Autre sens : +1 bémol.</p>
+<table><tr><th>Majeure</th><th>Altérations</th><th>Relative mineure</th></tr>
+<tr><td>Do</td><td>0</td><td>La min</td></tr><tr><td>Sol</td><td>1# Fa#</td><td>Mi min</td></tr>
+<tr><td>Ré</td><td>2# Fa# Do#</td><td>Si min</td></tr><tr><td>La</td><td>3#</td><td>Fa# min</td></tr>
+<tr><td>Mi</td><td>4#</td><td>Do# min</td></tr><tr><td>Si</td><td>5#</td><td>Sol# min</td></tr>
+<tr><td>Fa</td><td>1♭ Si♭</td><td>Ré min</td></tr><tr><td>Si♭</td><td>2♭</td><td>Sol min</td></tr>
+<tr><td>Mi♭</td><td>3♭</td><td>Do min</td></tr><tr><td>La♭</td><td>4♭</td><td>Fa min</td></tr></table>
+<div class="ex"><b>Exercice :</b> récite le cycle dans les deux sens par cœur.</div></details>
+
+<details class="chap"><summary>Chapitre 9 : Armures</summary>
+<p>Ordre des dièses : <b>Fa# Do# Sol# Ré# La# Mi# Si#</b>. La dernière dièse est un demi-ton sous la tonique.</p>
+<p>Ordre des bémols : <b>Si♭ Mi♭ La♭ Ré♭ Sol♭ Do♭ Fa♭</b>. L'avant-dernier bémol donne la tonique.</p>
+<p>Le bécarre ♮ annule une altération pour une mesure.</p></details>
+
+<details class="chap"><summary>Chapitre 10 : Accords, triades</summary>
+<p>Un accord empile des tierces : 1-3-5.</p>
+<table><tr><th>Accord</th><th>Formule</th><th>Depuis Do</th></tr>
+<tr><td>Majeur</td><td>1 3 5</td><td>Do Mi Sol</td></tr><tr><td>Mineur</td><td>1 ♭3 5</td><td>Do Mi♭ Sol</td></tr>
+<tr><td>Diminué</td><td>1 ♭3 ♭5</td><td>Do Mi♭ Sol♭</td></tr><tr><td>Augmenté</td><td>1 3 #5</td><td>Do Mi Sol#</td></tr>
+<tr><td>Sus2</td><td>1 2 5</td><td>Do Ré Sol</td></tr><tr><td>Sus4</td><td>1 4 5</td><td>Do Fa Sol</td></tr></table>
+<p>Dans une gamme majeure : <b>I maj, ii min, iii min, IV maj, V maj, vi min, vii° dim</b>. En Do : Do, Ré min, Mi min, Fa, Sol, La min, Si dim.</p></details>
+
+<details class="chap"><summary>Chapitre 11 : Renversements</summary>
+<p>Fondamental Do Mi Sol, 1er renversement Mi Sol Do, 2e Sol Do Mi. Même accord, basse différente. On renverse pour enchaîner sans sauter partout : les notes communes restent.</p>
+<p>Plaqué = notes ensemble. Arpégé = notes l'une après l'autre, base de l'accompagnement main gauche.</p></details>
+
+<details class="chap"><summary>Chapitre 12 : Septièmes et enrichissements</summary>
+<table><tr><th>Accord</th><th>Formule</th><th>Depuis Do</th></tr>
+<tr><td>Maj7</td><td>1 3 5 7</td><td>Do Mi Sol Si</td></tr><tr><td>7</td><td>1 3 5 ♭7</td><td>Do Mi Sol Si♭</td></tr>
+<tr><td>min7</td><td>1 ♭3 5 ♭7</td><td>Do Mi♭ Sol Si♭</td></tr><tr><td>min7♭5</td><td>1 ♭3 ♭5 ♭7</td><td>Do Mi♭ Sol♭ Si♭</td></tr>
+<tr><td>dim7</td><td>1 ♭3 ♭5 𝄫7</td><td>Do Mi♭ Sol♭ La</td></tr><tr><td>add9</td><td>1 3 5 9</td><td>Do Mi Sol Ré</td></tr></table>
+<p>Gamme majeure en septièmes : Imaj7, ii7, iii7, IVmaj7, V7, vi7, viiø7. Puis 9, 11, 13 pour le jazz et le gospel.</p></details>
+
+<details class="chap"><summary>Chapitre 13 : Progressions et cadences</summary>
+<table><tr><th>Progression</th><th>En Do</th><th>Style</th></tr>
+<tr><td>1-5-6-4</td><td>Do Sol La min Fa</td><td>Pop, worship</td></tr>
+<tr><td>6-4-1-5</td><td>La min Fa Do Sol</td><td>Pop émouvante</td></tr>
+<tr><td>1-4-1-5</td><td>Do Fa Do Sol</td><td>Gospel</td></tr>
+<tr><td>1-6-4-5</td><td>Do La min Fa Sol</td><td>Doo-wop</td></tr>
+<tr><td>2-5-1</td><td>Ré min Sol Do</td><td>Jazz</td></tr>
+<tr><td>1-4-5</td><td>Do Fa Sol</td><td>Blues, rock</td></tr></table>
+<p>Cadence parfaite V→I, plagale IV→I (Amen), demi-cadence sur V, rompue V→vi. Toute la musique = tension puis résolution.</p></details>
+
+<details class="chap"><summary>Chapitre 14 : Transposer</summary>
+<p>On retient les degrés, pas les notes. 1-5-6-4 en Do = Do Sol La min Fa. En Sol = Sol Ré Mi min Do. En Fa = Fa Do Ré min Si♭.</p>
+<div class="ex"><b>Exercice :</b> 1-5-6-4 dans les 12 tonalités en suivant le cycle des quintes.</div></details>
+
+<details class="chap"><summary>Chapitre 15 : Lire une partition</summary>
+<p>Clé de Sol lignes : Mi Sol Si Ré Fa. Clé de Fa lignes : Sol Si Ré Fa La. Le Do central est entre les deux portées. Un bon lecteur voit des formes et des distances, pas note par note. Nuances : pp, p, mp, mf, f, ff.</p></details>
+
+<details class="chap"><summary>Chapitre 16 : Pédales et technique</summary>
+<p>Pédale de droite : on la relève et remet à chaque changement d'accord, on appuie après avoir joué. Pédale de gauche : adoucit. Legato = lier sans trou. Staccato = court et détaché.</p></details>
+
+<details class="chap"><summary>Chapitre 17 : Travailler ton oreille</summary>
+<p>Chante ce que tu joues. Ordre : intervalles, notes, accords, progressions, mélodies, tonalités, comme les niveaux de la Pratique. Dans une chanson, cherche la tonique, la note maison, et la basse qui donne l'accord.</p></details>
+
+<details class="chap"><summary>Chapitre 18 : Improviser et composer</summary>
+<p>Pentatonique sur une progression simple, main gauche accords, main droite mélodie. Laisse des silences, répète un motif puis varie-le.</p></details>
+
+<details class="chap"><summary>Chapitre 19 : Les styles</summary>
+<table><tr><th>Style</th><th>Secrets</th></tr>
+<tr><td>Gospel / Worship</td><td>1-5-6-4, enrichis, arpèges, pédale</td></tr>
+<tr><td>Blues</td><td>Dominantes, pentatonique mineure</td></tr>
+<tr><td>Jazz</td><td>2-5-1, septièmes, extensions</td></tr>
+<tr><td>Classique</td><td>Lecture, gammes, nuances</td></tr>
+<tr><td>Pop</td><td>4 accords, arpèges</td></tr>
+<tr><td>Afro / Rumba</td><td>Motifs répétés, syncopes, groove</td></tr></table></details>
+
+<details class="chap"><summary>Chapitre 20 : Plan de travail</summary>
+<p><b>20 min par jour :</b> 5 gammes dans une tonalité du cycle, 5 accords transposés, 5 oreille en Pratique, 5 chanson ou impro.</p>
+<p><b>Ordre :</b> notes, doigts, intervalles, gamme de Do, accords de Do, progressions, transposer, mineur, septièmes, lecture, improvisation.</p>
+<div class="ex"><b>Règle :</b> lentement et propre vaut mieux que vite et sale.</div></details>
+</div>
+
+<div id="practice" class="hidden"><button class="btn b2" onclick="show('home')">← Accueil</button><h2>🎧 Pratique</h2><div id="niveaux"></div></div>
+
+<div id="levelsScreen" class="hidden"><button class="btn b2" onclick="showPractice()">← Niveaux</button>
+<h2 id="levelsTitle"></h2><div class="levels" id="levels"></div>
+<button class="btn" id="examBtn" style="width:100%;padding:20px;margin-top:15px"></button></div>
+
+<div id="play" class="hidden"><button class="btn b2" onclick="openLevels(exam?examNiveau:niveau)">← Levels</button>
+<h2 id="title"></h2><p id="qinfo"></p><p id="instruction"></p>
+<button class="btn" onclick="playQ()">🔊 Écouter</button>
+<div class="grid" id="choices"></div>
+<div id="pianoBox" class="hidden"><p id="melodyInfo"></p><div class="piano" id="piano"></div>
+<button class="btn b2" onclick="userMelody=[];upd()">Effacer</button></div><div id="feed"></div></div>
+
+<div id="result" class="hidden"><h2 id="rt"></h2><p id="rx"></p>
+<button class="btn" id="retry">Rejouer</button><button class="btn" id="next">Suivant →</button>
+<button class="btn b2" onclick="showPractice()">Niveaux</button></div>
+</div>
+
+<script>
+let ctx,master,q={},niveau=1,level=1,qNum=0,score=0,locked=false,userMelody=[],exam=false,examNiveau=1,totalQ=10;
+let progSave=JSON.parse(localStorage.getItem("helaurion")||"{}");
+const NAMES=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)],sh=a=>[...a].sort(()=>Math.random()-.5);
+const NIV=[
+["Niveau 1 : Intervalles",["Ton ou pas ? ↗ Ascendant","Ton / Demi-ton ↘ Descendant","+ Tierce mineure ↕","+ Tierce majeure ↕","+ Quarte ↕","+ Quinte ↕","+ Sixte mineure ↕","+ Sixte majeure ↕","+ Septièmes ↕","+ Octave, tout harmonique"]],
+["Niveau 2 : Notes",["Do/Ré","Do Ré Mi","Fa Sol","La Si","Naturelles","Do# Ré#","Fa# Sol# La#","Dièses","12 notes","Toutes octaves"]],
+["Niveau 3 : Accords",["Do maj/min","Do Ré Mi","Fa Sol La","Naturelles","Avec dièses","12 maj/min","Diminué","Augmenté","Accords 7","Tous"]],
+["Niveau 4 : Progressions",["1-4-1-5","1-5-6-4","6-4-1-5","1-6-4-5","2-5-1","En Do","Transposées faciles","Partout","Mineures","Toutes"]],
+["Niveau 5 : Mélodie",["3 notes","3 partout","4 notes","4 rapides","5 notes","5 avec sauts","6 notes","6 rapides","7 notes","Complète"]],
+["Niveau 6 : Gammes / Tonalités",["Do maj/La min","Faciles","Maj ou min","Tonique","Avec dièses","12 majeures","12 mineures","Partout","Mélodique","Final"]]];
+
+function audio(){if(ctx){ctx.resume();return}ctx=new(window.AudioContext||window.webkitAudioContext)();
+master=ctx.createGain();master.gain.value=.9;let comp=ctx.createDynamicsCompressor();
+let verb=ctx.createConvolver(),len=ctx.sampleRate*1.8,buf=ctx.createBuffer(2,len,ctx.sampleRate);
+for(let c=0;c<2;c++){let d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}
+verb.buffer=buf;let wet=ctx.createGain();wet.gain.value=.2;
+master.connect(comp);comp.connect(ctx.destination);master.connect(verb);verb.connect(wet);wet.connect(comp)}
+function tone(m,t,d=1.6){audio();t=t||ctx.currentTime;let f=440*Math.pow(2,(m-69)/12);
+let flt=ctx.createBiquadFilter();flt.type="lowpass";flt.frequency.value=Math.min(6000,f*8);flt.connect(master);
+[[1,.28],[2,.14],[3,.07],[4,.035],[5,.015]].forEach((h,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();
+o.type="sine";o.frequency.value=f*h[0];g.gain.setValueAtTime(.001,t);
+g.gain.exponentialRampToValueAtTime(h[1],t+.008);
+g.gain.exponentialRampToValueAtTime(h[1]*.35,t+.25);
+g.gain.exponentialRampToValueAtTime(.001,t+d/(1+i*.35));
+o.connect(g);g.connect(flt);o.start(t);o.stop(t+d)})}
+function chord(r,type,t,d=1.8){let map={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],maj7:[0,4,7,11],min7:[0,3,7,10],dom7:[0,4,7,10]};
+map[type].forEach(i=>tone(r+i,t,d))}
+const cName=(r,t)=>NAMES[((r%12)+12)%12]+" "+{maj:"majeur",min:"mineur",dim:"diminué",aug:"augmenté",maj7:"maj7",min7:"min7",dom7:"7"}[t];
+
+function show(id){["home","theory","practice","levelsScreen","play","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function unlocked(n,l){return (n==1&&l==1)||(l>1?progSave[n+"-"+(l-1)]:progSave[(n-1)+"-10"])}
+function showPractice(){show("practice");let box=document.getElementById("niveaux");box.innerHTML="";
+NIV.forEach((n,i)=>{let b=document.createElement("button");b.className="item";b.disabled=!unlocked(i+1,1);
+b.innerHTML=n[0]+"<small>10 levels + petit examen</small>";b.onclick=()=>openLevels(i+1);box.appendChild(b)})}
+function openLevels(n){niveau=n;show("levelsScreen");document.getElementById("levelsTitle").textContent=NIV[n-1][0];
+let box=document.getElementById("levels");box.innerHTML="";
+NIV[n-1][1].forEach((name,i)=>{let b=document.createElement("button");b.className="lv"+(progSave[n+"-"+(i+1)]?" done":"");
+b.textContent=(progSave[n+"-"+(i+1)]?"✅ ":"")+"Level "+(i+1)+" : "+name;b.disabled=!unlocked(n,i+1);
+b.onclick=()=>start(n,i+1,false);box.appendChild(b)});
+let done=NIV[n-1][1].every((_,i)=>progSave[n+"-"+(i+1)]);
+let e=document.getElementById("examBtn");e.disabled=!done;
+e.textContent=done?"🏆 PETIT EXAMEN DU NIVEAU "+n+" (20 questions, 16/20)":"🔒 Petit examen : finis les 10 levels d'abord";
+e.onclick=()=>start(n,10,true)}
+function start(n,l,isExam){audio();niveau=n;level=l;exam=isExam;examNiveau=n;totalQ=exam?20:10;qNum=0;score=0;show("play");
+document.getElementById("title").textContent=exam?"🏆 Examen "+NIV[n-1][0]:NIV[n-1][0]+" — Level "+l+" : "+NIV[n-1][1][l-1];nextQ()}
+function makeChoices(list){let box=document.getElementById("choices");box.innerHTML="";
+sh([...new Set(list)]).forEach(v=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>answer(v);box.appendChild(b)})}
+function nextQ(){if(qNum>=totalQ)return finish();qNum++;locked=false;userMelody=[];
+if(exam){niveau=examNiveau;level=rnd(1,10)}
+document.getElementById("feed").textContent="";
+document.getElementById("qinfo").textContent="Question "+qNum+"/"+totalQ+" • Score "+score;
+document.getElementById("pianoBox").classList.toggle("hidden",niveau!=5);
+document.getElementById("choices").classList.toggle("hidden",niveau==5);
+gen();setTimeout(playQ,400)}
+function gen(){let ins=document.getElementById("instruction");
+if(niveau==1){
+const ALL=[[2,"Ton / Seconde majeure"],[1,"Demi-ton / Seconde mineure"],[3,"Tierce mineure"],[4,"Tierce majeure"],[5,"Quarte"],[7,"Quinte"],[8,"Sixte mineure"],[9,"Sixte majeure"],[10,"Septième mineure"],[11,"Septième majeure"],[12,"Octave"]];
+const count=[1,2,3,4,5,6,7,8,10,11][level-1],learned=ALL.slice(0,count);
+const dir=level==1?1:level==2?-1:(Math.random()<.5?1:-1);
+const sens=level==1?"↗ Ascendant : la 2e note est plus haute. ":level==2?"↘ Descendant : la 2e note est plus basse. ":"↕ Mélangé : ascendant ou descendant, à toi d'entendre. ";
+if(level==1){ins.textContent=sens+"Est-ce que c'est un TON, ou pas ?";
+const isTon=Math.random()<0.5,semi=isTon?2:pick([1,3,4,5,7,12]),r=rnd(55,62);
+q={r,n:r+dir*semi,ans:isTon?"✅ C'est un ton":"❌ C'est pas ça",harm:false};
+makeChoices(["✅ C'est un ton","❌ C'est pas ça"])}
+else{ins.textContent=sens+"Quel intervalle ? On mélange avec tous ceux déjà vus.";
+const[semi,name]=pick(learned),r=dir==1?rnd(55,62):rnd(62,69);
+q={r,n:r+dir*semi,ans:name,harm:level==10};
+makeChoices(learned.map(x=>x[1]))}}
+if(niveau==2){ins.textContent="Quelle note est-ce ?";
+let pools=[[0,2],[0,2,4],[5,7],[9,11],[0,2,4,5,7,9,11],[1,3],[6,8,10],[1,3,6,8,10],[0,1,2,3,4,5,6,7,8,9,10,11],[0,1,2,3,4,5,6,7,8,9,10,11]];
+let pc=pick(pools[level-1]);q={n:(level==10?pick([48,60,72]):60)+pc,ans:NAMES[pc]};
+makeChoices([q.ans,...sh(NAMES.filter(x=>x!=q.ans)).slice(0,3)])}
+if(niveau==3){ins.textContent="Quel accord est plaqué ?";
+let roots=level==1?[0]:level<=4?[0,2,4,5,7,9,11]:[0,1,2,3,4,5,6,7,8,9,10,11];
+let types=level<=6?["maj","min"]:level==7?["maj","min","dim"]:level==8?["maj","min","dim","aug"]:["maj7","min7","dom7"];
+if(level==10)types=["maj","min","dim","aug","maj7","min7","dom7"];
+let r=pick(roots),t=pick(types);q={r:60+r,t,ans:cName(r,t)};
+let o=[q.ans];while(o.length<4){let x=cName(pick(roots),pick(types));if(!o.includes(x))o.push(x)}makeChoices(o)}
+if(niveau==4){ins.textContent="Reconnais la progression.";
+let P=[[[0,"maj"],[5,"maj"],[0,"maj"],[7,"maj"]],[[0,"maj"],[7,"maj"],[9,"min"],[5,"maj"]],[[9,"min"],[5,"maj"],[0,"maj"],[7,"maj"]],[[0,"maj"],[9,"min"],[5,"maj"],[7,"maj"]],[[2,"min"],[7,"maj"],[0,"maj"]]];
+let all=level<=5?[P[level-1],...sh(P.filter(p=>p!=P[level-1])).slice(0,2)]:sh(P).slice(0,3);
+let p=pick(all),r=level<=6?0:rnd(0,11),lab=x=>x.map(y=>cName(r+y[0],y[1])).join(" → ");
+q={r:57+r,p,ans:lab(p)};makeChoices(all.map(lab))}
+if(niveau==5){ins.textContent="Écoute puis rejoue la mélodie au piano.";
+let len=[3,3,4,4,5,5,6,6,7,8][level-1],root=pick([57,60,62,65]);
+q={melody:Array.from({length:len},()=>root+pick([0,2,4,5,7,9,11,12])),ans:"m"};buildPiano();upd()}
+if(niveau==6){ins.textContent="Quelle gamme / tonalité ?";
+let r=level<=2?pick([0,9]):rnd(0,11),minor=level==1?r==9:Math.random()<.5;
+q={r:57+r,minor,ans:NAMES[r]+" "+(minor?"mineur":"majeur")};
+let o=[q.ans];while(o.length<4){let x=NAMES[rnd(0,11)]+" "+pick(["majeur","mineur"]);if(!o.includes(x))o.push(x)}makeChoices(o)}}
+function playQ(){audio();let t=ctx.currentTime+.05;
+if(niveau==1){tone(q.r,t);tone(q.n,q.harm?t:t+.9)}
+if(niveau==2)tone(q.n,t,2);
+if(niveau==3)chord(q.r,q.t,t,2.2);
+if(niveau==4)q.p.forEach((p,i)=>chord(q.r+p[0],p[1],t+i*.9,1.4));
+if(niveau==5)q.melody.forEach((n,i)=>tone(n,t+i*.55,1.2));
+if(niveau==6){let s=q.minor?[0,2,3,5,7,8,10,12]:[0,2,4,5,7,9,11,12];
+s.forEach((x,i)=>tone(q.r+x,t+i*.38,1));chord(q.r,q.minor?"min":"maj",t+s.length*.38,2)}}
+function answer(v){if(locked)return;locked=true;let ok=v==q.ans;if(ok)score++;
+document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+let f=document.getElementById("feed");f.style.color=ok?"#00b894":"#ff7675";
+f.textContent=ok?"✅ Correct !":"❌ C'était : "+q.ans;setTimeout(nextQ,1400)}
+function buildPiano(){let p=document.getElementById("piano");p.innerHTML="";
+for(let m=53;m<=77;m++){let b=document.createElement("button");b.className="key"+(NAMES[m%12].includes("#")?" b":"");
+b.textContent=NAMES[m%12];b.onclick=()=>press(m);p.appendChild(b)}}
+function upd(){document.getElementById("melodyInfo").textContent="Ta mélodie : "+(userMelody.map(n=>NAMES[n%12]).join(" - ")||"...")}
+function press(m){tone(m);if(locked)return;userMelody.push(m);upd();
+if(userMelody.length==q.melody.length){locked=true;let ok=userMelody.every((n,i)=>n==q.melody[i]);if(ok)score++;
+let f=document.getElementById("feed");f.style.color=ok?"#00b894":"#ff7675";
+f.textContent=ok?"✅ Mélodie parfaite !":"❌ C'était : "+q.melody.map(n=>NAMES[n%12]).join(" - ");setTimeout(nextQ,1600)}}
+function finish(){show("result");let need=exam?16:8,ok=score>=need;
+if(ok&&!exam){progSave[niveau+"-"+level]=score;localStorage.setItem("helaurion",JSON.stringify(progSave))}
+if(ok&&exam){progSave["exam"+examNiveau]=score;localStorage.setItem("helaurion",JSON.stringify(progSave))}
+document.getElementById("rt").textContent=ok?"🏆 Validé !":"💪 Pas encore";
+document.getElementById("rx").textContent="Score : "+score+"/"+totalQ+" — minimum "+need+"/"+totalQ;
+document.getElementById("retry").onclick=()=>start(exam?examNiveau:niveau,level,exam);
+let nb=document.getElementById("next");nb.style.display=ok?"inline-block":"none";
+nb.onclick=()=>{if(exam)openLevels(examNiveau);else if(level<10)start(niveau,level+1,false);else openLevels(niveau)}}
+let ph=document.getElementById("ph");
+[60,61,62,63,64,65,66,67,68,69,70,71,72].forEach(m=>{let d=document.createElement("div");
+d.className=NAMES[m%12].includes("#")?"bk":"wk";d.onclick=()=>tone(m);ph.appendChild(d)});
+(function(){const box=document.getElementById("cycleBox");if(!box)return;
+[["Do",0],["Sol",7],["Ré",2],["La",9],["Mi",4],["Si",11],["Fa#",6],["Do#",1],["Sol#",8],["Ré#",3],["La#",10],["Fa",5]]
+.forEach(([name,pc])=>{const b=document.createElement("button");b.textContent=name;
+b.onclick=()=>{audio();const t=ctx.currentTime+.05,root=57+pc;
+[0,2,4,5,7,9,11,12].forEach((s,i)=>tone(root+s,t+i*.32,1));chord(root,"maj",t+8*.32,2)};
+box.appendChild(b)})})();
+</script></body></html>
